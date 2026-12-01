@@ -37,7 +37,10 @@ export const publicationData: Publication[] = [
     year: "2027",
     conference: "Under review at ICRA",
     title: "WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention",
-    authors: `<b>Boqian Li</b>${m("equal", "coin", "lead")}, Liang Heng${m("equal", "coin")}, Weiduo Yuan${m("equal")}, Hongyi Jing, Songlin Wei, Jionghao Wang, Xiawei Liu, Muchen Xu, Haoyi Lin, Henghui Bao, Haonan Chang, Di Huang, Yue Wang${m("corr")}`,
+    authors: `<b>Boqian Li</b>${m("equal", "coin", "lead")}, Liang Heng${m("equal", "coin")}, Weiduo Yuan${m("equal")}, Hongyi Jing, Songlin Wei, Jionghao Wang, Xiawei Liu, Muchen Xu, Haoyi Lin, Henghui Bao, Haonan Chang, Di Huang, Yue Wang`,
+    tldr: "WE-Dream is a WAM pretrained on 10k hours of human egocentric video with latent actions. It uses routed attention for effective training and efficient deployment, and learns whole-body skills that adapt to new conditions and combine familiar skills.",
+    codeUrl: "https://github.com/YueWangWE/WE-Dream",
+    projectUrl: "https://yuewangwe.github.io/WE-Dream/",
     imageUrl: "/images/teaser-wedream.png",
   },
   {
