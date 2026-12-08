@@ -52,7 +52,7 @@ export function PublicationEntry({
         <h3 className="font-serif text-lg mb-1 font-bold">{publication.title}</h3>
         <div className="flex flex-row flex-wrap gap-x-4 gap-y-1 items-center mb-1">
           <p className="text-sm font-bold font-mono text-[#1e86c8] whitespace-nowrap">
-            {publication.conference} {publication.year}
+            {[publication.conference, publication.year].filter(Boolean).join(" ")}
           </p>
           {publication.award && (
             <div className="group flex px-2 py-1 bg-gradient-to-r from-amber-50 to-rose-50 rounded-md items-center shadow-md border border-amber-100/50 relative overflow-hidden hover:rotate-1 transition-all duration-300">
@@ -90,6 +90,12 @@ export function PublicationEntry({
               />
               <span className="tracking-wider uppercase text-sm hover:text-zinc-500 transition-colors duration-300 underline">Paper</span>
             </a>
+          )}
+          {!publication.paperUrl && publication.paperComingSoon && (
+            <span className="inline-flex items-center gap-2 text-sm font-bold text-zinc-400 cursor-default" title="arXiv link coming soon">
+              <StickyNote size={12} />
+              <span className="tracking-wider uppercase text-sm">arXiv (coming soon)</span>
+            </span>
           )}
           {publication.proceedingsUrl && (
             <a

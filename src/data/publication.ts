@@ -4,6 +4,7 @@ export interface Publication {
   title: string;
   authors: string;
   paperUrl?: string;
+  paperComingSoon?: boolean; // shows a non-clickable "arXiv (coming soon)" placeholder
   proceedingsUrl?: string;
   codeUrl?: string;
   bibtex?: string;
@@ -17,16 +18,18 @@ export interface Publication {
 
 
 // Author role marks — kept identical to the CV and project pages.
-//   * equal contribution   ⊙ author order decided by coin flip   ⚑ project lead   † corresponding author
+//   * equal contribution   ◎ ordered by coin flip   ⚑ project lead   † corresponding author
 const FLAG_SVG =
-  '<svg viewBox="0 0 24 24" width="0.85em" height="0.85em" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:baseline" role="img" aria-label="project lead"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>';
-const MARK = { equal: "*", coin: "⊙", lead: FLAG_SVG, corr: "†" } as const;
+  '<svg viewBox="0 0 14 18" width="0.75em" height="0.95em" style="display:inline;vertical-align:baseline" role="img" aria-label="project lead"><path d="M3 16V2l9 3.2-9 3.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const COIN_SVG =
+  '<svg viewBox="0 0 16 16" width="0.72em" height="0.72em" style="display:inline;vertical-align:baseline" role="img" aria-label="ordered by coin flip"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
+const MARK = { equal: "*", coin: COIN_SVG, lead: FLAG_SVG, corr: "†" } as const;
 const m = (...keys: (keyof typeof MARK)[]) =>
   `<sup style="font-size:0.8em">${keys.map((k) => `<span style="margin-left:0.12em">${MARK[k]}</span>`).join("")}</sup>`;
 
 export const authorMarkLegend = [
   `${MARK.equal} Equal contribution`,
-  `${MARK.coin} Author order decided by coin flip`,
+  `${MARK.coin} Ordered by coin flip`,
   `${MARK.lead} Project lead`,
   `${MARK.corr} Corresponding author`,
 ].join("&emsp;");
@@ -34,11 +37,12 @@ export const authorMarkLegend = [
 export const publicationData: Publication[] = [
   // Newest first.
   {
-    year: "2027",
-    conference: "Under review at ICRA",
+    year: "",
+    conference: "Under review",
     title: "WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention",
-    authors: `<b>Boqian Li</b>${m("equal", "coin", "lead")}, Liang Heng${m("equal", "coin")}, Weiduo Yuan${m("equal")}, Hongyi Jing, Songlin Wei, Jionghao Wang, Xiawei Liu, Muchen Xu, Haoyi Lin, Henghui Bao, Haonan Chang, Di Huang, Yue Wang`,
+    authors: `<b>Boqian Li</b>${m("coin", "lead", "equal")}, Liang Heng${m("coin", "equal")}, Weiduo Yuan${m("equal")}, Hongyi Jing, Songlin Wei, Jionghao Wang, Xiawei Liu, Muchen Xu, Haoyi Lin, Henghui Bao, Haonan Chang, Di Huang, Yue Wang`,
     tldr: "WE-Dream is a WAM pretrained on 10k hours of human egocentric video with latent actions. It uses routed attention for effective training and efficient deployment, and learns whole-body skills that adapt to new conditions and combine familiar skills.",
+    paperComingSoon: true, // TODO: replace with paperUrl once the arXiv link is out
     codeUrl: "https://github.com/YueWangWE/WE-Dream",
     projectUrl: "https://yuewangwe.github.io/WE-Dream/",
     imageUrl: "/images/teaser-wedream.png",
