@@ -5,62 +5,96 @@ import { useState, useRef } from "react";
 import { ArrowUpRight, StickyNote, Video, Code, Globe } from "lucide-react";
 import { Publication } from "@/data/publication";
 
+function formatStars(n: number) {
+  return n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k` : `${n}`;
+}
+
 export function PublicationEntry({
   publication,
+  stars,
 }: {
   publication: Publication;
+  stars?: number;
 }) {
   const [isHovered, setIsHovered] = useState(false);
   const gifRef = useRef<HTMLImageElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
+  // Hover media is fetched only on the first hover, so the page itself stays light.
   const handleMouseEnter = () => {
-    if (gifRef.current && publication.hoverImageUrl) {
-      gifRef.current.src = "";
+    const video = videoRef.current;
+    if (video && publication.hoverVideoUrl) {
+      if (!video.src) video.src = publication.hoverVideoUrl;
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    } else if (gifRef.current && publication.hoverImageUrl) {
       gifRef.current.src = publication.hoverImageUrl;
     }
     setIsHovered(true);
   };
 
+  const handleMouseLeave = () => {
+    videoRef.current?.pause();
+    setIsHovered(false);
+  };
+
+  const hasHover = Boolean(publication.hoverVideoUrl || publication.hoverImageUrl);
+
   return (
     <div 
       className="flex flex-col sm:flex-row gap-6"
       onMouseEnter={handleMouseEnter}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseLeave={handleMouseLeave}
     >
       {publication.imageUrl && (
-        <div className="w-full sm:w-1/4 min-w-[160px] relative">
+        <div className="w-full sm:w-1/4 min-w-[160px] relative self-start overflow-hidden rounded-md">
           <Image
             src={publication.imageUrl}
             alt={publication.title}
-            width={160}
-            height={200}
-            className={`rounded-md transition-opacity duration-300 ${isHovered && publication.hoverImageUrl ? "opacity-0" : "opacity-100"}`}
+            width={560}
+            height={315}
+            sizes="(min-width: 640px) 180px, 100vw"
+            className={`w-full h-auto rounded-md transition-opacity duration-300 ${isHovered && hasHover ? "opacity-0" : "opacity-100"}`}
           />
-          {publication.hoverImageUrl && (
-            <img
-              ref={gifRef}
-              src={publication.hoverImageUrl}
-              alt={publication.title}
-              width={160}
-              loading="lazy"
-              className={`absolute top-0 left-0 rounded-md transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0"}`}
+          {publication.hoverVideoUrl ? (
+            <video
+              ref={videoRef}
+              muted
+              loop
+              playsInline
+              preload="none"
+              aria-hidden="true"
+              className={`absolute top-0 left-0 w-full h-auto rounded-md transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0"}`}
             />
+          ) : (
+            publication.hoverImageUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                ref={gifRef}
+                alt=""
+                aria-hidden="true"
+                className={`absolute top-0 left-0 w-full h-auto rounded-md transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0"}`}
+              />
+            )
           )}
         </div>
       )}
       <div className="flex flex-col flex-1">
         <h3 className="font-serif text-lg mb-1 font-bold">{publication.title}</h3>
-        <div className="flex flex-row flex-wrap gap-x-4 gap-y-1 items-center mb-1">
-          <p className="text-sm font-bold font-mono text-[#1e86c8] whitespace-nowrap">
+        <div className="flex flex-row flex-wrap gap-2 items-center mb-2">
+          <span
+            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-wide whitespace-nowrap ${
+              publication.year
+                ? "bg-[#1e86c8]/10 text-[#16679c]"
+                : "bg-zinc-100 text-zinc-600"
+            }`}
+          >
             {[publication.conference, publication.year].filter(Boolean).join(" ")}
-          </p>
+          </span>
           {publication.award && (
-            <div className="group flex px-2 py-1 bg-gradient-to-r from-amber-50 to-rose-50 rounded-md items-center shadow-md border border-amber-100/50 relative overflow-hidden hover:rotate-1 transition-all duration-300">
-              <div className="absolute inset-0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/90 to-transparent" />
-              <p className="text-sm text-amber-700 font-medium relative">
-                {publication.award}
-              </p>
-            </div>
+            <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-800">
+              {publication.award}
+            </span>
           )}
         </div>
         <p className="text-sm mb-3" dangerouslySetInnerHTML={{ __html: publication.authors }} />
@@ -135,6 +169,11 @@ export function PublicationEntry({
                 className="text-black group-hover:-translate-y-0.5 transition-transform duration-300"
               />
               <span className="tracking-wider uppercase text-sm hover:text-zinc-500 transition-colors duration-300 underline">Code</span>
+              {stars !== undefined && stars > 0 && (
+                <span className="ml-0.5 inline-flex items-center gap-0.5 rounded-full bg-zinc-100 px-1.5 py-0.5 text-xs font-medium text-zinc-700 no-underline">
+                  ★ {formatStars(stars)}
+                </span>
+              )}
             </a>
           )}
           {publication.bibtex && (
@@ -152,7 +191,7 @@ export function PublicationEntry({
           )}
         </div>
         {publication.tldr && (
-          <p className="text-sm italic text-zinc-600 mt-4">
+          <p className="text-sm italic text-zinc-600 mt-3">
             {publication.tldr}
           </p>
         )}

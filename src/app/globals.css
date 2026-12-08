@@ -21,6 +21,8 @@
 }
 
 :root {
+  /* Chinese name uses the system serif CJK font; no web font download needed */
+  --font-noto-serif-sc: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
   --background: #ffffff;
   --foreground: #050505;
 }

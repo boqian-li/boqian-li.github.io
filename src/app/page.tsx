@@ -4,7 +4,7 @@ import { PublicationEntry } from "@/components/publication-entry";
 import { publicationData, authorMarkLegend } from "@/data/publication";
 import { ProfileSection } from "@/components/profile-section";
 import { aboutMe } from "@/data/aboutme";
-import { NewsEntry } from "@/components/news-entry";
+import { NewsList } from "@/components/news-list";
 import { newsData } from "@/data/news";
 import { ExperienceEntry } from "@/components/experience-entry";
 import { experienceData } from "@/data/experience";
@@ -33,7 +33,29 @@ const profileSchema = {
   },
 };
 
-export default function Home() {
+// GitHub star counts, fetched once at build time; a failed request just hides the count.
+async function fetchStars(codeUrls: (string | undefined)[]) {
+  const stars: Record<string, number> = {};
+  await Promise.all(
+    codeUrls.map(async (url) => {
+      const m = url?.match(/github\.com\/([^/]+)\/([^/#?]+)/);
+      if (!url || !m) return;
+      try {
+        const res = await fetch(`https://api.github.com/repos/${m[1]}/${m[2]}`, {
+          headers: process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {},
+          cache: "force-cache",
+        });
+        if (res.ok) stars[url] = (await res.json()).stargazers_count;
+      } catch {
+        /* offline build: leave the count out */
+      }
+    })
+  );
+  return stars;
+}
+
+export default async function Home() {
+  const stars = await fetchStars(publicationData.map((p) => p.codeUrl));
   return (
     <div className="min-h-screen bg-[#FFFCF8]">
       <script
@@ -58,7 +80,7 @@ export default function Home() {
             {aboutMe.description && (
               <section>
                 <div
-                  className="font-serif text-base leading-relaxed [&_a]:text-[#1e86c8] [&_a]:font-bold [&_a:hover]:text-blue-400 [&>p]:mb-4 last:[&>p]:mb-0"
+                  className="font-serif text-base leading-relaxed [&_a]:text-[#1e86c8] [&_a]:font-semibold [&_a:hover]:underline [&_a]:underline-offset-2 [&>p]:mb-4 last:[&>p]:mb-0"
                   dangerouslySetInnerHTML={{ __html: aboutMe.description }}
                 />
               </section>
@@ -75,17 +97,7 @@ export default function Home() {
                         <h2 className="font-serif text-xl mb-6 tracking-wide uppercase font-bold">
                           News
                         </h2>
-                        <div className="max-h-[255px] overflow-y-auto pr-4 space-y-2 hover:overflow-y-scroll border-2 border-zinc-200 rounded-lg p-4 bg-zinc-50/70">
-                          {newsData
-                            .sort((a, b) => {
-                              if (a.pinned && !b.pinned) return -1;
-                              if (!a.pinned && b.pinned) return 1;
-                              return 0;
-                            })
-                            .map((news, index) => (
-                              <NewsEntry key={index} news={news} />
-                            ))}
-                        </div>
+                        <NewsList items={newsData} />
                       </section>
                     )
                   );
@@ -118,9 +130,9 @@ export default function Home() {
                         <div className="space-y-6">
                           {publicationData.map((publication, index) => (
                             <div key={index}>
-                              <PublicationEntry publication={publication} />
+                              <PublicationEntry publication={publication} stars={publication.codeUrl ? stars[publication.codeUrl] : undefined} />
                               {index < publicationData.length - 1 && (
-                                <div className="h-px bg-zinc-200 my-4" />
+                                <div className="h-px bg-zinc-200 my-6" />
                               )}
                             </div>
                           ))}
@@ -135,7 +147,7 @@ export default function Home() {
                         <h2 className="font-serif text-xl mb-6 tracking-wide uppercase font-bold">
                           Experience
                         </h2>
-                        <div className="space-y-6">
+                        <div className="space-y-7">
                           {experienceData.map((experience, index) => (
                             <ExperienceEntry
                               key={index}

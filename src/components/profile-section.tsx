@@ -4,10 +4,31 @@ import {
   Linkedin,
   Mail,
   StickyNote,
-  Twitter,
   GraduationCap,
 } from "lucide-react";
 import { AboutMe } from "@/data/aboutme";
+
+// X (formerly Twitter) logo; lucide only ships the old bird.
+function XLogo({ size = 15 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+function socialLinks(aboutMe: AboutMe) {
+  const links: { href: string; label: string; icon: React.ReactNode }[] = [];
+  if (aboutMe.googleScholarUrl)
+    links.push({ href: aboutMe.googleScholarUrl, label: "Google Scholar", icon: <GraduationCap size={16} /> });
+  if (aboutMe.githubUsername)
+    links.push({ href: `https://github.com/${aboutMe.githubUsername}`, label: "GitHub", icon: <Github size={16} /> });
+  if (aboutMe.twitterUsername)
+    links.push({ href: `https://x.com/${aboutMe.twitterUsername}`, label: `X (@${aboutMe.twitterUsername})`, icon: <XLogo /> });
+  if (aboutMe.linkedinUsername)
+    links.push({ href: `https://www.linkedin.com/in/${aboutMe.linkedinUsername}`, label: "LinkedIn", icon: <Linkedin size={16} /> });
+  return links;
+}
 
 interface ProfileSectionProps {
   aboutMe: AboutMe;
@@ -20,29 +41,31 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
 
   return (
     <div className="space-y-2 md:sticky top-12 flex flex-col">
-      <div className="flex flex-row-reverse md:flex-col gap-4 md:space-y-0">
+      <div className="flex flex-row items-center md:flex-col md:items-start gap-5 md:gap-4">
         {aboutMe.imageUrl && (
-          <div className="w-1/3 md:w-full flex-shrink-0">
-            <div className="relative w-full md:w-[65%]">
-              <Image
-                src={aboutMe.imageUrl}
-                alt={aboutMe.name}
-                width={500}
-                height={500}
-                priority
-                className="object-contain rounded-lg w-full h-auto"
-              />
-            </div>
+          <div className="w-24 sm:w-32 md:w-[65%] flex-shrink-0">
+            <Image
+              src={aboutMe.imageUrl}
+              alt={aboutMe.name}
+              width={720}
+              height={960}
+              priority
+              sizes="(min-width: 768px) 200px, 128px"
+              className="rounded-lg w-full h-auto"
+            />
           </div>
         )}
-        <div className="w-2/3 md:w-full">
-          <h1 className="font-serif text-4xl font-bold mb-3">
+        <div className="min-w-0 flex-1 md:w-full">
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold mb-2 md:mb-3">
             {aboutMe.name}
           </h1>
           {aboutMe.altName && (
-            <p className="text-lg leading-relaxed mb-6" style={{ fontFamily: 'var(--font-noto-serif-sc)' }}>
+            <p className="text-lg leading-relaxed mb-2 md:mb-3" style={{ fontFamily: 'var(--font-noto-serif-sc)' }}>
               {aboutMe.altName}
             </p>
+          )}
+          {aboutMe.tagline && (
+            <p className="text-sm leading-relaxed text-zinc-600 md:mb-6">{aboutMe.tagline}</p>
           )}
         </div>
       </div>
@@ -67,86 +90,38 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
         )}
         <div className="space-y-2">
           {aboutMe.cvUrl && (
-            <>
             <a
               href={aboutMe.cvUrl}
-              // className="inline-flex items-center gap-2 text-base underline text-[#1e86c8] hover:text-blue-900 transition-colors font-bold"
-              className="group inline-flex items-center gap-2 text-base hover:text-zinc-500 transition-colors" 
+              className="group flex items-center gap-2 text-base hover:text-zinc-500 transition-colors"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <StickyNote size={14} className="text-black group-hover:-translate-y-0.5 transition-transform duration-300"/>
+              <StickyNote size={14} className="text-black group-hover:-translate-y-0.5 transition-transform duration-300" />
               <span className="tracking-wider uppercase">CV</span>
             </a>
-            </>
           )}
-          <br />
           <a
             href={`mailto:${aboutMe.email}`}
-            // className="inline-flex items-center gap-2 text-base underline text-[#1e86c8] hover:text-blue-900 transition-colors font-bold"
-            className="group inline-flex items-center gap-2 text-base hover:text-zinc-500 transition-colors"
-            target="_blank"
-            rel="noopener noreferrer"
+            className="group flex items-center gap-2 text-base hover:text-zinc-500 transition-colors"
           >
-            <Mail size={14} className="text-black group-hover:-translate-y-0.5 transition-transform duration-300"/>
+            <Mail size={14} className="text-black group-hover:-translate-y-0.5 transition-transform duration-300" />
             {aboutMe.email}
           </a>
-          {aboutMe.googleScholarUrl && (
-            <>
-              <br />
+          <div className="flex items-center gap-2 pt-2">
+            {socialLinks(aboutMe).map(({ href, label, icon }) => (
               <a
-                href={aboutMe.googleScholarUrl}
-                className="group inline-flex items-center gap-2 text-base hover:text-zinc-500 transition-colors"
+                key={label}
+                href={href}
+                aria-label={label}
+                title={label}
+                className="flex h-9 w-9 items-center justify-center rounded-full ring-1 ring-zinc-300 text-zinc-700 hover:bg-zinc-900 hover:text-white hover:ring-zinc-900 transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <GraduationCap size={14} className="text-black group-hover:-translate-y-0.5 transition-transform duration-300"/>
-                Google Scholar
+                {icon}
               </a>
-            </>
-          )}
-          {aboutMe.twitterUsername && (
-            <>
-              <br />
-              <a
-                href={`https://twitter.com/${aboutMe.twitterUsername}`}
-                className="group inline-flex items-center gap-2 text-base hover:text-zinc-500 transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Twitter size={14} className="text-black group-hover:-translate-y-0.5 transition-transform duration-300"/>
-                @{aboutMe.twitterUsername}
-              </a>
-            </>
-          )}
-          {aboutMe.githubUsername && (
-            <>
-              <br />
-              <a
-                href={`https://github.com/${aboutMe.githubUsername}`}
-                className="group inline-flex items-center gap-2 text-base hover:text-zinc-500 transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Github size={14} className="text-black group-hover:-translate-y-0.5 transition-transform duration-300"/>
-                github.com/{aboutMe.githubUsername}
-              </a>
-            </>
-          )}
-          {aboutMe.linkedinUsername && (
-            <>
-              <br />
-              <a
-                href={`https://www.linkedin.com/in/${aboutMe.linkedinUsername}`}
-                className="group inline-flex items-center gap-2 text-base hover:text-zinc-500 transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Linkedin size={14} className="text-black group-hover:-translate-y-0.5 transition-transform duration-300"/>
-                linkedin.com/in/{aboutMe.linkedinUsername}
-              </a>
-            </>
-          )}
+            ))}
+          </div>
         </div>
       </div>
     </div>

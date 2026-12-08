@@ -4,5 +4,5 @@ export interface CustomMetadata {
 }
 
 export const customMetadata: CustomMetadata = {
-  description: "Boqian Li works on agentic robotics, humanoid world-action models (WAM) and embodied AI, with broader interests in 3D human and garment reconstruction and generation.",
+  description: "Boqian Li builds intelligent, dexterous and functional robot systems, equipped with a mind to reason, senses to perceive, the dexterity to act, and the know-how to put things to use.",
 };

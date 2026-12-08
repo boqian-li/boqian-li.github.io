@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Noto_Serif_SC } from "next/font/google";
 import "./globals.css";
 import { aboutMe } from "@/data/aboutme";
 import { customMetadata } from "@/data/title-description";
@@ -8,40 +7,37 @@ import { customMetadata } from "@/data/title-description";
 const linuxBiolinum = localFont({
   src: [
     {
-      path: "../../public/fonts/linux-biolinum/LinBiolinum_R.woff",
+      path: "../../public/fonts/subset/LinBiolinum_R.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "../../public/fonts/linux-biolinum/LinBiolinum_RB.woff",
+      path: "../../public/fonts/subset/LinBiolinum_RB.woff2",
       weight: "700",
       style: "normal",
     },
     {
-      path: "../../public/fonts/linux-biolinum/LinBiolinum_RI.woff",
+      path: "../../public/fonts/subset/LinBiolinum_RI.woff2",
       weight: "400",
       style: "italic",
     },
   ],
   variable: "--font-linux-biolinum",
+  display: "swap",
 });
 
 const linuxBiolinumK = localFont({
   src: [
     {
-      path: "../../public/fonts/linux-biolinum/LinBiolinum_K.woff",
+      path: "../../public/fonts/subset/LinBiolinum_K.woff2",
       weight: "400",
       style: "normal",
     },
   ],
   variable: "--font-linux-biolinum-k",
+  display: "swap",
 });
 
-const notoSerifSC = Noto_Serif_SC({
-  variable: "--font-noto-serif-sc",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://boqian-li.github.io"),
@@ -54,13 +50,13 @@ export const metadata: Metadata = {
     siteName: aboutMe.name,
     title: customMetadata.title || aboutMe.name,
     description: customMetadata.description,
-    images: [{ url: "/images/G1_and_Me.jpg", width: 2316, height: 3088, alt: aboutMe.name }],
+    images: [{ url: "/images/opt/profile.jpg", width: 720, height: 960, alt: aboutMe.name }],
   },
   twitter: {
     card: "summary",
     title: customMetadata.title || aboutMe.name,
     description: customMetadata.description,
-    images: ["/images/G1_and_Me.jpg"],
+    images: ["/images/opt/profile.jpg"],
   },
   icons: {
     icon: "/favicon.ico",
@@ -75,7 +71,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${linuxBiolinum.variable} ${linuxBiolinumK.variable} ${notoSerifSC.variable} antialiased`}
+        className={`${linuxBiolinum.variable} ${linuxBiolinumK.variable} antialiased`}
       >
         <main className="">{children}</main>
         <footer className="border-t border-neutral-200 dark:border-neutral-800 bg-[#FFFCF8]">

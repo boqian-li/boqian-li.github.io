@@ -12,6 +12,7 @@ export interface Publication {
   tldr?: string;
   imageUrl?: string;
   hoverImageUrl?: string;
+  hoverVideoUrl?: string; // short muted mp4, loaded only on hover (much lighter than a GIF)
   videoUrl?: string;
   award?: string;
 }
@@ -42,10 +43,11 @@ export const publicationData: Publication[] = [
     title: "WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention",
     authors: `<b>Boqian Li</b>${m("coin", "lead", "equal")}, Liang Heng${m("coin", "equal")}, Weiduo Yuan${m("equal")}, Hongyi Jing, Songlin Wei, Jionghao Wang, Xiawei Liu, Muchen Xu, Haoyi Lin, Henghui Bao, Haonan Chang, Di Huang, Yue Wang`,
     tldr: "WE-Dream is a WAM pretrained on 10k hours of human egocentric video with latent actions. It uses routed attention for effective training and efficient deployment, and learns whole-body skills that adapt to new conditions and combine familiar skills.",
-    paperComingSoon: true, // TODO: replace with paperUrl once the arXiv link is out
+    paperUrl: "https://arxiv.org/abs/2612.10741",
     codeUrl: "https://github.com/YueWangWE/WE-Dream",
     projectUrl: "https://yuewangwe.github.io/WE-Dream/",
-    imageUrl: "/images/teaser-wedream.png",
+    imageUrl: "/images/opt/teaser-wedream.webp",
+    hoverVideoUrl: "/images/opt/teaser-wedream.mp4",
   },
   {
     year: "2026",
@@ -58,8 +60,8 @@ export const publicationData: Publication[] = [
     codeUrl: "https://github.com/physical-superintelligence-lab/Psi0",
     projectUrl: "https://psi-lab.ai/Psi0/",
     award: "🏆 Oral, Best Paper Award (3D-LLM/VLA Workshop, CVPR 2026)",
-    imageUrl: "/images/teaser-psi0.png",
-    hoverImageUrl: "/images/teaser-psi0.gif",
+    imageUrl: "/images/opt/teaser-psi0.webp",
+    hoverVideoUrl: "/images/opt/teaser-psi0.mp4",
   },
   {
     year: "2026",
@@ -71,8 +73,8 @@ export const publicationData: Publication[] = [
     tldr: "Disentangled undressing and dense fitting for scalable training, enabling expressive SMPL-X fitting to partial scans.",
     codeUrl: "https://github.com/XiaobenLi00/ETCH-X",
     projectUrl: "https://xiaobenli00.github.io/ETCH-X/",
-    imageUrl: "/images/teaser-etch-x.png",
-    hoverImageUrl: "/images/teaser-etch-x.gif",
+    imageUrl: "/images/opt/teaser-etch-x.webp",
+    hoverVideoUrl: "/images/opt/teaser-etch-x.mp4",
   },
   {
     year: "2026",
@@ -86,8 +88,8 @@ export const publicationData: Publication[] = [
     //bibtex: "https://arxiv.org/abs/2409.15476.bib",
     tldr: "3D avatar reconstruction from unconstrained photo collections.",
     imageUrl:
-      "/images/teaser-up2you.png",
-    hoverImageUrl: "/images/teaser-up2you.gif",
+      "/images/opt/teaser-up2you.webp",
+    hoverVideoUrl: "/images/opt/teaser-up2you.mp4",
     // award: "🏆 Best Paper Award",
     // if you have an image in public/images, you can use it like this:
     // imageUrl: "/images/publication-image.jpg"
@@ -103,8 +105,8 @@ export const publicationData: Publication[] = [
     codeUrl: "https://github.com/boqian-li/ETCH",
     award: "⭐ Highlight Paper (Top 2.3%)",
     projectUrl: "https://boqian-li.github.io/ETCH/",
-    imageUrl: "/images/teaser-etch.png",
-    hoverImageUrl: "/images/teaser-etch.gif",
+    imageUrl: "/images/opt/teaser-etch.webp",
+    hoverVideoUrl: "/images/opt/teaser-etch.mp4",
   },
   {
     year: "2025",
@@ -118,8 +120,8 @@ export const publicationData: Publication[] = [
     //bibtex: "https://arxiv.org/abs/2409.15476.bib",
     tldr: "Template-based 3D garment synthesis guided by consistent 3DGS reference.",
     imageUrl:
-      "/images/teaser-garmentdreamer.png",
-    hoverImageUrl: "/images/teaser-garmentdreamer.gif",
+      "/images/opt/teaser-garmentdreamer.webp",
+    hoverVideoUrl: "/images/opt/teaser-garmentdreamer.mp4",
     // award: "🏆 Best Paper Award",
     // if you have an image in public/images, you can use it like this:
     // imageUrl: "/images/publication-image.jpg"
