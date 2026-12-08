@@ -17,16 +17,19 @@ function XLogo({ size = 15 }: { size?: number }) {
   );
 }
 
-function socialLinks(aboutMe: AboutMe) {
-  const links: { href: string; label: string; icon: React.ReactNode }[] = [];
+// One list, one style: CV, email and profiles all render the same way.
+function profileLinks(aboutMe: AboutMe) {
+  const links: { href: string; label: string; title: string; icon: React.ReactNode; external: boolean }[] = [];
+  if (aboutMe.cvUrl) links.push({ href: aboutMe.cvUrl, label: "CV", title: "CV (PDF)", icon: <StickyNote size={15} />, external: true });
+  links.push({ href: `mailto:${aboutMe.email}`, label: "Email", title: aboutMe.email, icon: <Mail size={15} />, external: false });
   if (aboutMe.googleScholarUrl)
-    links.push({ href: aboutMe.googleScholarUrl, label: "Google Scholar", icon: <GraduationCap size={16} /> });
+    links.push({ href: aboutMe.googleScholarUrl, label: "Scholar", title: "Google Scholar", icon: <GraduationCap size={15} />, external: true });
   if (aboutMe.githubUsername)
-    links.push({ href: `https://github.com/${aboutMe.githubUsername}`, label: "GitHub", icon: <Github size={16} /> });
+    links.push({ href: `https://github.com/${aboutMe.githubUsername}`, label: "GitHub", title: `github.com/${aboutMe.githubUsername}`, icon: <Github size={15} />, external: true });
   if (aboutMe.twitterUsername)
-    links.push({ href: `https://x.com/${aboutMe.twitterUsername}`, label: `X (@${aboutMe.twitterUsername})`, icon: <XLogo /> });
+    links.push({ href: `https://x.com/${aboutMe.twitterUsername}`, label: "X", title: `@${aboutMe.twitterUsername}`, icon: <XLogo size={14} />, external: true });
   if (aboutMe.linkedinUsername)
-    links.push({ href: `https://www.linkedin.com/in/${aboutMe.linkedinUsername}`, label: "LinkedIn", icon: <Linkedin size={16} /> });
+    links.push({ href: `https://www.linkedin.com/in/${aboutMe.linkedinUsername}`, label: "LinkedIn", title: "LinkedIn", icon: <Linkedin size={15} />, external: true });
   return links;
 }
 
@@ -88,41 +91,21 @@ export function ProfileSection({ aboutMe }: ProfileSectionProps) {
           )}
         </p>
         )}
-        <div className="space-y-2">
-          {aboutMe.cvUrl && (
-            <a
-              href={aboutMe.cvUrl}
-              className="group flex items-center gap-2 text-base hover:text-zinc-500 transition-colors"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <StickyNote size={14} className="text-black group-hover:-translate-y-0.5 transition-transform duration-300" />
-              <span className="tracking-wider uppercase">CV</span>
-            </a>
-          )}
-          <a
-            href={`mailto:${aboutMe.email}`}
-            className="group flex items-center gap-2 text-base hover:text-zinc-500 transition-colors"
-          >
-            <Mail size={14} className="text-black group-hover:-translate-y-0.5 transition-transform duration-300" />
-            {aboutMe.email}
-          </a>
-          <div className="flex items-center gap-2 pt-2">
-            {socialLinks(aboutMe).map(({ href, label, icon }) => (
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 max-w-[17rem] mt-4 md:mt-0">
+          {profileLinks(aboutMe).map(({ href, label, title, icon, external }) => (
+            <li key={label}>
               <a
-                key={label}
                 href={href}
-                aria-label={label}
-                title={label}
-                className="flex h-9 w-9 items-center justify-center rounded-full ring-1 ring-zinc-300 text-zinc-700 hover:bg-zinc-900 hover:text-white hover:ring-zinc-900 transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
+                title={title}
+                className="group inline-flex items-center gap-2 whitespace-nowrap text-[15px] hover:text-zinc-500 transition-colors"
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               >
-                {icon}
+                <span className="text-black group-hover:-translate-y-0.5 transition-transform duration-300">{icon}</span>
+                {label}
               </a>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
