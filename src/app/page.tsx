@@ -11,6 +11,7 @@ import { experienceData } from "@/data/experience";
 import { PortfolioEntry } from "@/components/portfolio-entry";
 import { portfolioData } from "@/data/portfolio";
 import { sectionOrder, Section } from "@/data/section-order";
+import githubStars from "@/data/github-stars.json";
 // import Image from "next/image";
 
 const profileSchema = {
@@ -33,29 +34,10 @@ const profileSchema = {
   },
 };
 
-// GitHub star counts, fetched once at build time; a failed request just hides the count.
-async function fetchStars(codeUrls: (string | undefined)[]) {
-  const stars: Record<string, number> = {};
-  await Promise.all(
-    codeUrls.map(async (url) => {
-      const m = url?.match(/github\.com\/([^/]+)\/([^/#?]+)/);
-      if (!url || !m) return;
-      try {
-        const res = await fetch(`https://api.github.com/repos/${m[1]}/${m[2]}`, {
-          headers: process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {},
-          cache: "force-cache",
-        });
-        if (res.ok) stars[url] = (await res.json()).stargazers_count;
-      } catch {
-        /* offline build: leave the count out */
-      }
-    })
-  );
-  return stars;
-}
+// Star counts are written by scripts/fetch-stars.mjs right before each build.
+const stars: Record<string, number> = githubStars.stars;
 
-export default async function Home() {
-  const stars = await fetchStars(publicationData.map((p) => p.codeUrl));
+export default function Home() {
   return (
     <div className="min-h-screen bg-[#FFFCF8]">
       <script
