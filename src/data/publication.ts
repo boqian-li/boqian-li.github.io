@@ -61,7 +61,7 @@ export const publicationData: Publication[] = [
     conference: "Under review",
     title: "WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention",
     authors: `<b>Boqian Li</b>${m("coin", "lead", "equal")}, Liang Heng${m("coin", "equal")}, Weiduo Yuan${m("equal")}, Hongyi Jing, Songlin Wei, Jionghao Wang, Xiawei Liu, Muchen Xu, Haoyi Lin, Henghui Bao, Haonan Chang, Di Huang, Yue Wang`,
-    tldr: "Pretrained with latent actions on 10,000 hours of egocentric human video, this 16B humanoid world-action model generalizes to new settings and unseen skill combinations. Routed attention improves task success via mixed training and enables efficient action-only inference for 30 Hz whole-body control.",
+    tldr: "Pretrained with latent actions on 10,000 hours of egocentric human video, this 16B humanoid world-action model generalizes to unseen skill combinations. Routed attention improves task success via mixed training and enables efficient action-only inference for 30 Hz whole-body control.",
     paperUrl: "https://arxiv.org/abs/2612.10741",
     codeUrl: "https://github.com/YueWangWE/WE-Dream",
     projectUrl: "https://yuewangwe.github.io/WE-Dream/",
