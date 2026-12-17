@@ -3,14 +3,18 @@ export interface Publication {
   conference: string;
   title: string;
   authors: string;
+  // Omit unavailable links, or use "" to show a pending resource.
   paperUrl?: string;
+  paperLabel?: string;
   paperComingSoon?: boolean; // shows a non-clickable "arXiv (coming soon)" placeholder
   proceedingsUrl?: string;
   codeUrl?: string;
   bibtex?: string;
   projectUrl?: string;
+  projectLabel?: string;
   tldr?: string;
   imageUrl?: string;
+  imageHeight?: number; // Display height at 560px wide, defaults to 16:9.
   hoverImageUrl?: string;
   hoverVideoUrl?: string; // short muted mp4, loaded only on hover (much lighter than a GIF)
   videoUrl?: string;
@@ -39,10 +43,25 @@ export const publicationData: Publication[] = [
   // Newest first.
   {
     year: "",
+    conference: "Technical Report",
+    title: "WEDex — Dexterity at Dawn: The Middle Game of Intelligence",
+    authors: "<b>Boqian Li</b>, Changhao Song, WorldEngine Team",
+    tldr: "A benchmark for agents controlling dexterous hands on real robots. The evaluation spans 7 frontier models and 33 everyday tasks, with 4,305 human-judged trials and a total time budget of 2,870 hours.",
+    projectLabel: "Blog",
+    projectUrl: "https://worldengine.ai/wedex/",
+    paperLabel: "Technical Report",
+    paperUrl: "",
+    codeUrl: "",
+    imageUrl: "/images/opt/teaser-wedex-festive-robot.webp",
+    imageHeight: 569,
+    hoverVideoUrl: "/images/opt/teaser-wedex-knot.mp4",
+  },
+  {
+    year: "",
     conference: "Under review",
     title: "WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention",
     authors: `<b>Boqian Li</b>${m("coin", "lead", "equal")}, Liang Heng${m("coin", "equal")}, Weiduo Yuan${m("equal")}, Hongyi Jing, Songlin Wei, Jionghao Wang, Xiawei Liu, Muchen Xu, Haoyi Lin, Henghui Bao, Haonan Chang, Di Huang, Yue Wang`,
-    tldr: "WE-Dream is a WAM pretrained on 10k hours of human egocentric video with latent actions. It uses routed attention for effective training and efficient deployment, and learns whole-body skills that adapt to new conditions and combine familiar skills.",
+    tldr: "Pretrained with latent actions on 10,000 hours of egocentric human video, this 16B humanoid world-action model generalizes to new settings and unseen combinations of learned skills. Routed attention improves task success through mixed training and enables efficient action-only inference for 30 Hz whole-body control.",
     paperUrl: "https://arxiv.org/abs/2612.10741",
     codeUrl: "https://github.com/YueWangWE/WE-Dream",
     projectUrl: "https://yuewangwe.github.io/WE-Dream/",

@@ -101,7 +101,7 @@ export default function Home() {
                 case Section.Publication:
                   return (
                     publicationData.length > 0 && (
-                      <section key={sectionName}>
+                      <section key={sectionName} id="research" className="scroll-mt-8">
                         <h2 className="font-serif text-xl mb-6 tracking-wide uppercase font-bold">
                           Research
                         </h2>
