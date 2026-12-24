@@ -29,12 +29,14 @@ function PublicationLink({
   url,
   label,
   title,
+  caption,
   icon: Icon,
   stars,
 }: {
   url?: string;
   label: string;
   title?: string;
+  caption?: string;
   icon: LucideIcon;
   stars?: number;
 }) {
@@ -60,14 +62,15 @@ function PublicationLink({
       href={url}
       title={title}
       aria-label={title}
-      className="group inline-flex items-center gap-1.5 text-sm font-bold whitespace-nowrap hover:text-zinc-500 transition-colors"
+      className={`group inline-flex gap-1.5 text-sm font-bold hover:text-zinc-500 transition-colors ${caption ? "basis-full items-start" : "items-center whitespace-nowrap"}`}
       target="_blank"
       rel="noopener noreferrer"
     >
-      <Icon size={13} className="group-hover:-translate-y-0.5 transition-transform duration-300" />
+      <Icon size={13} className="h-5 shrink-0 group-hover:-translate-y-0.5 transition-transform duration-300" />
       <span className={`underline underline-offset-2 decoration-from-font ${label === "arXiv" ? "tracking-wide" : "tracking-wider uppercase"}`}>
         {linkText}
       </span>
+      {caption && <span className="font-normal text-balance">{caption}</span>}
       {stars !== undefined && stars > 0 && (
         <span className="publication-stars ml-0.5 inline-flex items-center gap-0.5 rounded-full bg-zinc-100 px-1.5 py-0.5 text-xs font-medium text-zinc-700">
           ★ {formatStars(stars)}
@@ -165,19 +168,8 @@ export function PublicationEntry({
           )}
         </div>
         <p className="text-sm mb-3" dangerouslySetInnerHTML={{ __html: publication.authors }} />
-        {publication.blog && (
-          <a
-            href={publication.blog.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex self-start items-baseline gap-2 text-sm mb-2 hover:text-zinc-500"
-          >
-            <BookOpen size={12} className="shrink-0 self-start mt-1" />
-            <span className="font-bold tracking-wider uppercase">Blog</span>
-            <span className="underline decoration-zinc-400 underline-offset-2 text-balance">{publication.blog.title}</span>
-          </a>
-        )}
         <div className="publication-resources flex flex-wrap gap-x-2.5 lg:gap-x-4 gap-y-2">
+          <PublicationLink url={publication.blog?.url} label="Blog" icon={BookOpen} caption={publication.blog?.title} />
           <PublicationLink url={publication.leaderboardUrl} label="Leaderboard" icon={ChartBarDecreasing} />
           <PublicationLink url={publication.projectUrl} label="Project" icon={Globe} />
           <PublicationLink url={publication.paperUrl} label={paperLabel} icon={FileText} />
