@@ -11,7 +11,8 @@ export interface Publication {
   codeUrl?: string;
   bibtex?: string;
   projectUrl?: string;
-  projectLabel?: string;
+  leaderboardUrl?: string;
+  blog?: { title: string; url: string };
   tldr?: string;
   imageUrl?: string;
   imageHeight?: number; // Display height at 560px wide, defaults to 16:9.
@@ -44,20 +45,23 @@ export const publicationData: Publication[] = [
   {
     year: "",
     conference: "Technical Report",
-    title: "WEDex — Dexterity at Dawn: The Middle Game of Intelligence",
-    authors: "<b>Boqian Li</b>, Changhao Song, WorldEngine Team",
+    title: "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
+    authors: `<b>Boqian Li</b>${m("lead")}, Changhao&nbsp;Song, Jieyu&nbsp;Zhao, Haonan&nbsp;Chang, Jiawei&nbsp;Yang, Di&nbsp;Huang, Yue&nbsp;Wang, and WorldEngine&nbsp;Team.`,
     tldr: "A benchmark for agents controlling dexterous hands on real robots. The evaluation spans 7 frontier models and 33 everyday tasks, with 4,305 human-judged trials and a total time budget of 2,870 hours.",
-    projectLabel: "Blog",
-    projectUrl: "https://worldengine.ai/wedex/",
+    leaderboardUrl: "https://worldengine.ai/wedex/",
+    blog: {
+      title: "Dexterity at Dawn: The Middle Game of Intelligence",
+      url: "https://worldengine.ai/wedex/analysis/",
+    },
     paperLabel: "Technical Report",
     paperUrl: "",
-    codeUrl: "",
+    codeUrl: "https://github.com/worldEngineDev/WEDex-Harness",
     imageUrl: "/images/opt/teaser-wedex-festive-robot.webp",
     imageHeight: 569,
     hoverVideoUrl: "/images/opt/teaser-wedex-knot.mp4",
   },
   {
-    year: "",
+    year: "2026",
     conference: "Under review",
     title: "WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention",
     authors: `<b>Boqian Li</b>${m("coin", "lead", "equal")}, Liang Heng${m("coin", "equal")}, Weiduo Yuan${m("equal")}, Hongyi Jing, Songlin Wei, Jionghao Wang, Xiawei Liu, Muchen Xu, Haoyi Lin, Henghui Bao, Haonan Chang, Di Huang, Yue Wang`,

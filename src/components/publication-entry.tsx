@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState, useRef } from "react";
-import { ArrowUpRight, StickyNote, Video, Code, Globe, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, BookOpen, ChartBarDecreasing, StickyNote, Video, Code, Globe, type LucideIcon } from "lucide-react";
 import { Publication } from "@/data/publication";
 
 function formatStars(n: number) {
@@ -82,6 +82,7 @@ export function PublicationEntry({
   };
 
   const hasHover = Boolean(publication.hoverVideoUrl || publication.hoverImageUrl);
+  const underReview = publication.conference === "Under review";
 
   return (
     <div 
@@ -127,12 +128,12 @@ export function PublicationEntry({
         <div className="flex flex-row flex-wrap gap-2 items-center mb-2">
           <span
             className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-wide whitespace-nowrap ${
-              publication.year
+              publication.year && !underReview
                 ? "bg-[#1e86c8]/10 text-[#16679c]"
                 : "bg-zinc-100 text-zinc-600"
             }`}
           >
-            {[publication.conference, publication.year].filter(Boolean).join(" ")}
+            {[publication.conference, publication.year].filter(Boolean).join(underReview ? ", " : " ")}
           </span>
           {publication.award && (
             <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-800">
@@ -141,8 +142,21 @@ export function PublicationEntry({
           )}
         </div>
         <p className="text-sm mb-3" dangerouslySetInnerHTML={{ __html: publication.authors }} />
-        <div className="flex flex-row flex-wrap gap-x-2.5 sm:gap-x-4 gap-y-2">
-          <PublicationLink url={publication.projectUrl} label={publication.projectLabel ?? "Project Page"} icon={Globe} />
+        {publication.blog && (
+          <a
+            href={publication.blog.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex self-start items-baseline gap-2 text-sm mb-2 hover:text-zinc-500"
+          >
+            <BookOpen size={12} className="shrink-0 self-start mt-1" />
+            <span className="font-bold tracking-wider uppercase">Blog</span>
+            <span className="underline decoration-zinc-400 underline-offset-2 text-balance">{publication.blog.title}</span>
+          </a>
+        )}
+        <div className={`flex flex-wrap gap-x-2.5 sm:gap-x-4 gap-y-2 ${publication.blog ? "publication-resources" : ""}`}>
+          <PublicationLink url={publication.leaderboardUrl} label="Leaderboard" icon={ChartBarDecreasing} />
+          <PublicationLink url={publication.projectUrl} label="Project Page" icon={Globe} />
           <PublicationLink url={publication.paperUrl} label={publication.paperLabel ?? "Paper"} icon={StickyNote} />
           {publication.paperUrl === undefined && publication.paperComingSoon && (
             <span className="inline-flex items-center gap-2 text-sm font-bold text-zinc-400 cursor-default" title="arXiv link coming soon">

@@ -44,3 +44,23 @@ body {
 .sans {
   font-family: var(--font-linux-biolinum-k), var(--font-linux-biolinum), system-ui, sans-serif;
 }
+
+.publication-resources {
+  container: resources / inline-size;
+}
+
+@container resources (max-width: 445px) {
+  .publication-resources > * {
+    gap: 0.1875rem;
+  }
+  .publication-resources .uppercase {
+    font-size: 0.75rem;
+    letter-spacing: normal;
+  }
+}
+
+@container resources (max-width: 360px) {
+  .publication-resources > :not(:first-child) > svg {
+    display: none;
+  }
+}
