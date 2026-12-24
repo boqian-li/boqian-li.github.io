@@ -4,7 +4,7 @@ export function NewsEntry({ news }: { news: News }) {
   if (news.pinned) {
     return (
       <p
-        className="mb-3 border-l-2 border-[#1e86c8] pl-3 text-sm text-zinc-700 [&_a]:text-[#1e86c8] [&_a]:font-semibold"
+        className="mb-3 border-l-2 border-[#1e86c8] pl-3 text-sm text-pretty text-zinc-700 [&_a]:text-[#1e86c8] [&_a]:font-semibold"
         dangerouslySetInnerHTML={{ __html: news.description }}
       />
     );

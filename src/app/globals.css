@@ -49,18 +49,28 @@ body {
   container: resources / inline-size;
 }
 
-@container resources (max-width: 445px) {
+@container resources (max-width: 430px) {
+  .report-prefix {
+    display: none;
+  }
+}
+
+@container resources (max-width: 390px) {
   .publication-resources > * {
-    gap: 0.1875rem;
+    gap: 0.25rem;
+    font-size: 0.8125rem;
   }
   .publication-resources .uppercase {
-    font-size: 0.75rem;
     letter-spacing: normal;
   }
 }
 
-@container resources (max-width: 360px) {
-  .publication-resources > :not(:first-child) > svg {
+@container resources (max-width: 310px) {
+  .publication-resources > * {
+    font-size: 0.75rem;
+    gap: 0.1875rem;
+  }
+  .publication-stars {
     display: none;
   }
 }

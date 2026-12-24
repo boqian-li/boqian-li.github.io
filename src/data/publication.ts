@@ -1,6 +1,9 @@
-export interface Publication {
+type PublicationVenue =
+  | { status: "accepted"; conference: string }
+  | { status: "arxiv" | "review" | "report"; conference?: never };
+
+export type Publication = PublicationVenue & {
   year: string;
-  conference: string;
   title: string;
   authors: string;
   // Omit unavailable links, or use "" to show a pending resource.
@@ -20,7 +23,7 @@ export interface Publication {
   hoverVideoUrl?: string; // short muted mp4, loaded only on hover (much lighter than a GIF)
   videoUrl?: string;
   award?: string;
-}
+};
 
 
 // Author role marks — kept identical to the CV and project pages.
@@ -43,8 +46,8 @@ export const authorMarkLegend = [
 export const publicationData: Publication[] = [
   // Newest first.
   {
-    year: "",
-    conference: "Technical Report",
+    year: "2026",
+    status: "report",
     title: "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
     authors: `<b>Boqian Li</b>${m("lead")}, Changhao&nbsp;Song, Jieyu&nbsp;Zhao, Haonan&nbsp;Chang, Jiawei&nbsp;Yang, Di&nbsp;Huang, Yue&nbsp;Wang, and WorldEngine&nbsp;Team.`,
     tldr: "A benchmark for agents controlling dexterous hands on real robots. The evaluation spans 7 frontier models and 33 everyday tasks, with 4,305 human-judged trials and a total time budget of 2,870 hours.",
@@ -62,7 +65,7 @@ export const publicationData: Publication[] = [
   },
   {
     year: "2026",
-    conference: "Under review",
+    status: "review",
     title: "WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention",
     authors: `<b>Boqian Li</b>${m("coin", "lead", "equal")}, Liang Heng${m("coin", "equal")}, Weiduo Yuan${m("equal")}, Hongyi Jing, Songlin Wei, Jionghao Wang, Xiawei Liu, Muchen Xu, Haoyi Lin, Henghui Bao, Haonan Chang, Di Huang, Yue Wang`,
     tldr: "Pretrained with latent actions on 10,000 hours of egocentric human video, this 16B humanoid world-action model generalizes to unseen skill combinations. Routed attention improves task success via mixed training and enables efficient action-only inference for 30 Hz whole-body control.",
@@ -74,6 +77,7 @@ export const publicationData: Publication[] = [
   },
   {
     year: "2026",
+    status: "accepted",
     conference: "RSS",
     title: "Ψ0: An Open Foundation Model Towards Universal Humanoid Loco-Manipulation",
     authors: `Songlin Wei${m("equal")}, Hongyi Jing${m("equal")}, <b>Boqian Li</b>${m("equal")}, Zhenyu Zhao${m("equal")}, Jiageng Mao, Zhenhao Ni, Sicheng He, Jie Liu, Xiawei Liu, Kaidi Kang, Sheng Zang, Weiduo&nbsp;Yuan, Marco Pavone, Di Huang, Yue Wang${m("corr")}`,
@@ -82,12 +86,13 @@ export const publicationData: Publication[] = [
     tldr: "An open vision-language-action (VLA) model for humanoid loco-manipulation.",
     codeUrl: "https://github.com/physical-superintelligence-lab/Psi0",
     projectUrl: "https://psi-lab.ai/Psi0/",
-    award: "🏆 Oral, Best Paper Award (3D-LLM/VLA Workshop, CVPR 2026)",
+    award: "🏆 Oral, Best Paper Award (3D‑LLM/VLA Workshop, CVPR 2026)",
     imageUrl: "/images/opt/teaser-psi0.webp",
     hoverVideoUrl: "/images/opt/teaser-psi0.mp4",
   },
   {
     year: "2026",
+    status: "accepted",
     conference: "ECCV",
     title: "ETCH-X: Robustify Expressive Body Fitting to Clothed Humans with Composable Datasets",
     authors: `Xiaoben Li, Jingyi Wu, Zeyu Cai, Siyuan Yu, <b>Boqian Li</b>, Yuliang Xiu${m("corr")}`,
@@ -101,6 +106,7 @@ export const publicationData: Publication[] = [
   },
   {
     year: "2026",
+    status: "accepted",
     conference: "ICLR",
     title: "UP2You: Fast Reconstruction of Yourself from Unconstrained Photo Collections",
     authors: `Zeyu Cai, Ziyang Li, Xiaoben Li, <b>Boqian Li</b>, Zeyu Wang, Zhenyu Zhang${m("corr")}, Yuliang Xiu${m("corr")}`,
@@ -119,6 +125,7 @@ export const publicationData: Publication[] = [
   },
   {
     year: "2025",
+    status: "accepted",
     conference: "ICCV",
     title: "ETCH: Generalizing Body Fitting to Clothed Humans via Equivariant Tightness",
     authors: `<b>Boqian Li</b>, Haiwen Feng${m("lead")}, Zeyu Cai, Michael&nbsp;J.&nbsp;Black, Yuliang Xiu${m("corr")}`,
@@ -133,6 +140,7 @@ export const publicationData: Publication[] = [
   },
   {
     year: "2025",
+    status: "accepted",
     conference: "3DV",
     title: "GarmentDreamer: 3DGS Guided Garment Synthesis with Diverse Geometry and Texture Details",
     authors: `<b>Boqian Li</b>${m("equal")}, Xuan Li${m("equal")}, Ying Jiang${m("equal")}, Tianyi Xie, Feng Gao, Huamin&nbsp;Wang, Yin Yang, Chenfanfu Jiang`,

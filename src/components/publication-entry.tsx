@@ -2,8 +2,24 @@
 
 import Image from "next/image";
 import { useState, useRef } from "react";
-import { ArrowUpRight, BookOpen, ChartBarDecreasing, StickyNote, Video, Code, Globe, type LucideIcon } from "lucide-react";
+import {
+  ArrowUpRight, BookMarked, BookOpen, ChartBarDecreasing, Code,
+  FileText, Globe, Video, type LucideIcon,
+} from "lucide-react";
 import { Publication } from "@/data/publication";
+
+const badgeStyles = {
+  accepted: "bg-[#1e86c8]/10 text-[#16679c]",
+  arxiv: "bg-zinc-100 text-zinc-600",
+  review: "bg-zinc-100 text-zinc-600",
+  report: "bg-[#e2f2ec] text-[#206851]",
+} satisfies Record<Publication["status"], string>;
+
+const statusLabels = {
+  arxiv: "arXiv",
+  review: "Under review",
+  report: "Technical Report",
+};
 
 function formatStars(n: number) {
   return n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k` : `${n}`;
@@ -12,15 +28,20 @@ function formatStars(n: number) {
 function PublicationLink({
   url,
   label,
+  title,
   icon: Icon,
   stars,
 }: {
   url?: string;
   label: string;
+  title?: string;
   icon: LucideIcon;
   stars?: number;
 }) {
   if (url === undefined) return null;
+  const linkText = label === "Technical Report" ? (
+    <><span className="report-prefix">Technical </span>Report</>
+  ) : label;
   if (url === "") {
     return (
       <span
@@ -28,7 +49,7 @@ function PublicationLink({
         title={`${label} coming soon`}
       >
         <Icon size={12} />
-        {label}
+        <span>{linkText}</span>
         <span className="sr-only"> (coming soon)</span>
       </span>
     );
@@ -37,14 +58,18 @@ function PublicationLink({
   return (
     <a
       href={url}
-      className="group inline-flex items-center gap-2 text-sm font-bold"
+      title={title}
+      aria-label={title}
+      className="group inline-flex items-center gap-1.5 text-sm font-bold whitespace-nowrap hover:text-zinc-500 transition-colors"
       target="_blank"
       rel="noopener noreferrer"
     >
-      <Icon size={12} className="text-black group-hover:-translate-y-0.5 transition-transform duration-300" />
-      <span className="tracking-wider uppercase text-sm hover:text-zinc-500 transition-colors duration-300 underline">{label}</span>
+      <Icon size={13} className="group-hover:-translate-y-0.5 transition-transform duration-300" />
+      <span className={`underline underline-offset-2 decoration-from-font ${label === "arXiv" ? "tracking-wide" : "tracking-wider uppercase"}`}>
+        {linkText}
+      </span>
       {stars !== undefined && stars > 0 && (
-        <span className="ml-0.5 inline-flex items-center gap-0.5 rounded-full bg-zinc-100 px-1.5 py-0.5 text-xs font-medium text-zinc-700 no-underline">
+        <span className="publication-stars ml-0.5 inline-flex items-center gap-0.5 rounded-full bg-zinc-100 px-1.5 py-0.5 text-xs font-medium text-zinc-700">
           ★ {formatStars(stars)}
         </span>
       )}
@@ -82,10 +107,12 @@ export function PublicationEntry({
   };
 
   const hasHover = Boolean(publication.hoverVideoUrl || publication.hoverImageUrl);
-  const underReview = publication.conference === "Under review";
+  const { status, year } = publication;
+  const venue = status === "accepted" ? publication.conference : statusLabels[status];
+  const paperLabel = publication.paperLabel ?? (publication.paperUrl?.startsWith("https://arxiv.org/") ? "arXiv" : "Paper");
 
   return (
-    <div 
+    <div
       className="flex flex-col sm:flex-row gap-6"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
@@ -127,16 +154,12 @@ export function PublicationEntry({
         <h3 className="font-serif text-lg mb-1 font-bold text-balance">{publication.title}</h3>
         <div className="flex flex-row flex-wrap gap-2 items-center mb-2">
           <span
-            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-wide whitespace-nowrap ${
-              publication.year && !underReview
-                ? "bg-[#1e86c8]/10 text-[#16679c]"
-                : "bg-zinc-100 text-zinc-600"
-            }`}
+            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-wide whitespace-nowrap ${badgeStyles[status]}`}
           >
-            {[publication.conference, publication.year].filter(Boolean).join(underReview ? ", " : " ")}
+            {[venue, year].filter(Boolean).join(status === "accepted" ? " " : ", ")}
           </span>
           {publication.award && (
-            <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-800">
+            <span className="inline-flex items-center rounded-xl border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs text-balance font-medium text-amber-800">
               {publication.award}
             </span>
           )}
@@ -154,57 +177,27 @@ export function PublicationEntry({
             <span className="underline decoration-zinc-400 underline-offset-2 text-balance">{publication.blog.title}</span>
           </a>
         )}
-        <div className={`flex flex-wrap gap-x-2.5 sm:gap-x-4 gap-y-2 ${publication.blog ? "publication-resources" : ""}`}>
+        <div className="publication-resources flex flex-wrap gap-x-2.5 lg:gap-x-4 gap-y-2">
           <PublicationLink url={publication.leaderboardUrl} label="Leaderboard" icon={ChartBarDecreasing} />
-          <PublicationLink url={publication.projectUrl} label="Project Page" icon={Globe} />
-          <PublicationLink url={publication.paperUrl} label={publication.paperLabel ?? "Paper"} icon={StickyNote} />
+          <PublicationLink url={publication.projectUrl} label="Project" icon={Globe} />
+          <PublicationLink url={publication.paperUrl} label={paperLabel} icon={FileText} />
           {publication.paperUrl === undefined && publication.paperComingSoon && (
             <span className="inline-flex items-center gap-2 text-sm font-bold text-zinc-400 cursor-default" title="arXiv link coming soon">
-              <StickyNote size={12} />
+              <FileText size={12} />
               <span className="tracking-wider uppercase text-sm">arXiv (coming soon)</span>
             </span>
           )}
-          {publication.proceedingsUrl && (
-            <a
-              href={publication.proceedingsUrl}
-              className="group inline-flex items-center gap-2 text-sm font-bold"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <ArrowUpRight
-                size={12}
-                className="text-black group-hover:-translate-y-0.5 transition-transform duration-300"
-              />
-              <span className="tracking-wider uppercase text-sm hover:text-zinc-500 transition-colors duration-300 underline">Proceedings</span>
-            </a>
+          {status === "accepted" && (
+            <PublicationLink
+              url={publication.proceedingsUrl}
+              label={publication.conference}
+              title={`${venue} ${year} · Published version`}
+              icon={BookMarked}
+            />
           )}
-          {publication.videoUrl && (
-            <a
-              href={publication.videoUrl}
-              className="group inline-flex items-center gap-2 text-sm font-bold"
-              target="_blank"
-            >
-              <Video
-                size={12}
-                className="text-black group-hover:-translate-y-0.5 transition-transform duration-300"
-              />
-              <span className="tracking-wider uppercase text-sm hover:text-zinc-500 transition-colors duration-300 underline">Video</span>
-            </a>
-          )}
+          <PublicationLink url={publication.videoUrl} label="Video" icon={Video} />
           <PublicationLink url={publication.codeUrl} label="Code" icon={Code} stars={stars} />
-          {publication.bibtex && (
-            <a
-              href={publication.bibtex}
-              className="group inline-flex items-center gap-2 text-sm font-bold"
-              target="_blank"
-            >
-              <ArrowUpRight
-                size={12}
-                className="text-black group-hover:-translate-y-0.5 transition-transform duration-300"
-              />
-              <span className="tracking-wider uppercase text-sm hover:text-zinc-500 transition-colors duration-300 underline">BibTeX</span>
-            </a>
-          )}
+          <PublicationLink url={publication.bibtex} label="BibTeX" icon={ArrowUpRight} />
         </div>
         {publication.tldr && (
           <p className="text-sm italic text-zinc-600 mt-3">
