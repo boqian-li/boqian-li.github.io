@@ -57,7 +57,7 @@ export const publicationData: Publication[] = [
       url: "https://worldengine.ai/wedex/analysis/",
     },
     paperLabel: "Technical Report",
-    paperUrl: "",
+    paperUrl: "https://arxiv.org/abs/2612.40532",
     codeUrl: "https://github.com/worldEngineDev/WEDex-Harness",
     imageUrl: "/images/opt/teaser-wedex-festive-robot.webp",
     imageHeight: 569,
